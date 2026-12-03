@@ -1,0 +1,485 @@
+{
+  "dataset": {
+    "filename": "telemetry.csv",
+    "rows": 20160,
+    "features": [
+      "cpu",
+      "memory",
+      "traffic_in",
+      "traffic_out",
+      "packets_in",
+      "packets_out",
+      "active_sessions",
+      "new_sessions",
+      "errors",
+      "drops",
+      "vpn_state",
+      "firewall_events",
+      "ips_events"
+    ],
+    "start": "2026-10-05 00:00:00",
+    "end": "2026-10-18 23:59:00",
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "dtypes": {
+      "timestamp": "str",
+      "device_id": "str",
+      "anomaly_scenario": "str",
+      "cpu": "float64",
+      "memory": "float64",
+      "traffic_in": "float64",
+      "traffic_out": "float64",
+      "packets_in": "int64",
+      "packets_out": "int64",
+      "active_sessions": "int64",
+      "new_sessions": "int64",
+      "errors": "int64",
+      "drops": "int64",
+      "vpn_state": "int64",
+      "firewall_events": "int64",
+      "ips_events": "int64",
+      "is_anomaly": "int64"
+    },
+    "duplicate_device_timestamps": 0,
+    "anomaly_row_count": 344,
+    "scenario_row_counts": {
+      "traffic_ratio": 94,
+      "cpu_memory": 83,
+      "errors_drops": 67,
+      "vpn_disconnect": 52,
+      "sessions_firewall": 48
+    },
+    "feature_ranges": {
+      "cpu": {
+        "min": 12.448,
+        "max": 100.0
+      },
+      "memory": {
+        "min": 38.555,
+        "max": 82.223
+      },
+      "traffic_in": {
+        "min": 10209.044,
+        "max": 112120.752
+      },
+      "traffic_out": {
+        "min": 3947.635,
+        "max": 184550.666
+      },
+      "packets_in": {
+        "min": 13586.0,
+        "max": 130899.0
+      },
+      "packets_out": {
+        "min": 5370.0,
+        "max": 262683.0
+      },
+      "active_sessions": {
+        "min": 77.0,
+        "max": 564.0
+      },
+      "new_sessions": {
+        "min": 8.0,
+        "max": 292.0
+      },
+      "errors": {
+        "min": 0.0,
+        "max": 38.0
+      },
+      "drops": {
+        "min": 0.0,
+        "max": 47.0
+      },
+      "vpn_state": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "firewall_events": {
+        "min": 0.0,
+        "max": 47.0
+      },
+      "ips_events": {
+        "min": 0.0,
+        "max": 10.0
+      }
+    },
+    "normal_context": {
+      "normal_rows": 19816,
+      "hourly_cpu_mean_min": 22.235575,
+      "hourly_cpu_mean_max": 48.28056862745098,
+      "weekday_means": {
+        "cpu": 36.567738839600054,
+        "traffic_in": 38796.9709051542,
+        "traffic_out": 21244.62807660893
+      },
+      "weekend_means": {
+        "cpu": 28.743197363733522,
+        "traffic_in": 27632.518012646953,
+        "traffic_out": 15608.147488599929
+      }
+    }
+  },
+  "split": {
+    "train_fraction": 0.6,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.3,
+    "ordering": "chronological within each device; no shuffling",
+    "train_rows": 12096,
+    "validation_rows": 2016,
+    "test_rows": 6048,
+    "train_start": "2026-10-05T00:00:00",
+    "train_end": "2026-10-13T09:35:00",
+    "validation_start": "2026-10-13T09:36:00",
+    "validation_end": "2026-10-14T19:11:00",
+    "test_start": "2026-10-14T19:12:00",
+    "test_end": "2026-10-18T23:59:00"
+  },
+  "training": {
+    "epochs_requested": 20,
+    "epochs_completed": 20,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "loss": "mse",
+    "shuffle": false,
+    "seed": 42,
+    "early_stopping_enabled": false,
+    "normal_train_rows": 12096,
+    "valid_train_windows": 12067,
+    "normal_train_windows": 12067,
+    "valid_validation_windows": 1987,
+    "normal_validation_windows": 1987,
+    "final_loss": 0.3671811819076538,
+    "final_validation_loss": 0.4251994788646698
+  },
+  "loss_history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "loss": [
+      0.4787595868110657,
+      0.4286498725414276,
+      0.41335412859916687,
+      0.4023125171661377,
+      0.3963366746902466,
+      0.3862312436103821,
+      0.3902265131473541,
+      0.3846360445022583,
+      0.3803138732910156,
+      0.3794441819190979,
+      0.3729255497455597,
+      0.37540122866630554,
+      0.37464675307273865,
+      0.37013062834739685,
+      0.3735816478729248,
+      0.36737704277038574,
+      0.3679414689540863,
+      0.36741477251052856,
+      0.365437775850296,
+      0.3671811819076538
+    ],
+    "val_loss": [
+      0.49671822786331177,
+      0.4933280646800995,
+      0.45954981446266174,
+      0.46993377804756165,
+      0.4491838216781616,
+      0.44450077414512634,
+      0.43740177154541016,
+      0.44967761635780334,
+      0.4412406086921692,
+      0.4352755844593048,
+      0.43139535188674927,
+      0.4340741038322449,
+      0.4305087625980377,
+      0.4317197799682617,
+      0.4238148033618927,
+      0.42720893025398254,
+      0.42977651953697205,
+      0.436548113822937,
+      0.43237778544425964,
+      0.4251994788646698
+    ]
+  },
+  "thresholds": {
+    "T1": 6.677244348281305,
+    "T2": 13.35448869656261,
+    "k": 3
+  },
+  "test": {
+    "runtime_seconds": 1.9403532999858726,
+    "windows": 6019,
+    "excluded_windows": 0,
+    "mean_anomaly_score": 2.20053380418323,
+    "max_anomaly_score": 135.2846903421777,
+    "windows_above_T1": 319,
+    "windows_above_T2": 211,
+    "detected_events": 6,
+    "window_metrics": {
+      "true_positive_windows": 270,
+      "false_positive_windows": 49,
+      "false_negative_windows": 219,
+      "true_negative_windows": 5481,
+      "precision": 0.8463949843260188,
+      "recall": 0.5521472392638037,
+      "f1": 0.6683168316831684,
+      "window_count": 6019,
+      "above_t1_windows": 319
+    },
+    "episode_metrics": {
+      "true_episodes": 5,
+      "detected_episodes": 4,
+      "missed_episodes": 1,
+      "false_events": 2,
+      "mean_detection_delay_seconds": 870.0,
+      "min_detection_delay_seconds": 300.0,
+      "max_detection_delay_seconds": 1500.0,
+      "precision": 0.6666666666666666,
+      "recall": 0.8,
+      "f1": 0.7272727272727272
+    },
+    "episodes": [
+      {
+        "episode_id": "TRUE-001",
+        "scenario": "cpu_memory",
+        "device_id": "device_01",
+        "actual_start_time": "2026-10-15 10:17:00",
+        "actual_end_time": "2026-10-15 11:39:00",
+        "detected": false,
+        "event_id": null,
+        "first_threshold_exceedance_time": null,
+        "confirmation_time": null,
+        "detection_delay_seconds": null,
+        "event_start_time": null,
+        "event_end_time": null,
+        "maximum_reconstruction_error": 2.5279120442083016,
+        "mean_reconstruction_error": 1.7191656355683076,
+        "matched_event_maximum_error": null,
+        "matched_event_mean_error": null,
+        "severity": null,
+        "top_features": [
+          {
+            "feature": "memory",
+            "contribution_pct": 41.97386056032953
+          },
+          {
+            "feature": "cpu",
+            "contribution_pct": 28.94327137307313
+          },
+          {
+            "feature": "drops",
+            "contribution_pct": 8.239678287326885
+          }
+        ]
+      },
+      {
+        "episode_id": "TRUE-002",
+        "scenario": "sessions_firewall",
+        "device_id": "device_01",
+        "actual_start_time": "2026-10-15 16:42:00",
+        "actual_end_time": "2026-10-15 17:29:00",
+        "detected": true,
+        "event_id": "EVT-002",
+        "first_threshold_exceedance_time": "2026-10-15 17:05:00",
+        "confirmation_time": "2026-10-15 17:07:00",
+        "detection_delay_seconds": 1500.0,
+        "event_start_time": "2026-10-15 16:36:00",
+        "event_end_time": "2026-10-15 17:30:00",
+        "maximum_reconstruction_error": 10.937261438083388,
+        "mean_reconstruction_error": 6.003970869721937,
+        "matched_event_maximum_error": 10.937261438083388,
+        "matched_event_mean_error": 8.976120116627573,
+        "severity": "medium",
+        "top_features": [
+          {
+            "feature": "firewall_events",
+            "contribution_pct": 57.64973836583178
+          },
+          {
+            "feature": "new_sessions",
+            "contribution_pct": 16.7324525369137
+          },
+          {
+            "feature": "ips_events",
+            "contribution_pct": 15.52371206907731
+          }
+        ]
+      },
+      {
+        "episode_id": "TRUE-003",
+        "scenario": "errors_drops",
+        "device_id": "device_01",
+        "actual_start_time": "2026-10-16 11:23:00",
+        "actual_end_time": "2026-10-16 12:29:00",
+        "detected": true,
+        "event_id": "EVT-003",
+        "first_threshold_exceedance_time": "2026-10-16 11:30:00",
+        "confirmation_time": "2026-10-16 11:32:00",
+        "detection_delay_seconds": 540.0,
+        "event_start_time": "2026-10-16 11:01:00",
+        "event_end_time": "2026-10-16 12:48:00",
+        "maximum_reconstruction_error": 135.2846903421777,
+        "mean_reconstruction_error": 87.21465258729698,
+        "matched_event_maximum_error": 135.2846903421777,
+        "matched_event_mean_error": 83.06303677422854,
+        "severity": "high",
+        "top_features": [
+          {
+            "feature": "drops",
+            "contribution_pct": 71.16823561949757
+          },
+          {
+            "feature": "errors",
+            "contribution_pct": 28.259396501533196
+          },
+          {
+            "feature": "ips_events",
+            "contribution_pct": 0.118705887985707
+          }
+        ]
+      },
+      {
+        "episode_id": "TRUE-004",
+        "scenario": "traffic_ratio",
+        "device_id": "device_01",
+        "actual_start_time": "2026-10-17 21:08:00",
+        "actual_end_time": "2026-10-17 22:41:00",
+        "detected": true,
+        "event_id": "EVT-004",
+        "first_threshold_exceedance_time": "2026-10-17 21:25:00",
+        "confirmation_time": "2026-10-17 21:27:00",
+        "detection_delay_seconds": 1140.0,
+        "event_start_time": "2026-10-17 20:56:00",
+        "event_end_time": "2026-10-17 22:54:00",
+        "maximum_reconstruction_error": 21.654739674873454,
+        "mean_reconstruction_error": 15.16020494252426,
+        "matched_event_maximum_error": 21.654739674873454,
+        "matched_event_mean_error": 17.167346039032576,
+        "severity": "high",
+        "top_features": [
+          {
+            "feature": "packets_out",
+            "contribution_pct": 58.91958926993287
+          },
+          {
+            "feature": "traffic_out",
+            "contribution_pct": 38.01264811322751
+          },
+          {
+            "feature": "firewall_events",
+            "contribution_pct": 1.5202239008564649
+          }
+        ]
+      },
+      {
+        "episode_id": "TRUE-005",
+        "scenario": "vpn_disconnect",
+        "device_id": "device_01",
+        "actual_start_time": "2026-10-18 14:36:00",
+        "actual_end_time": "2026-10-18 15:27:00",
+        "detected": true,
+        "event_id": "EVT-006",
+        "first_threshold_exceedance_time": "2026-10-18 14:39:00",
+        "confirmation_time": "2026-10-18 14:41:00",
+        "detection_delay_seconds": 300.0,
+        "event_start_time": "2026-10-18 14:10:00",
+        "event_end_time": "2026-10-18 15:53:00",
+        "maximum_reconstruction_error": 52.44820813490438,
+        "mean_reconstruction_error": 34.366258716992675,
+        "matched_event_maximum_error": 52.44820813490438,
+        "matched_event_mean_error": 32.71685860584093,
+        "severity": "high",
+        "top_features": [
+          {
+            "feature": "vpn_state",
+            "contribution_pct": 71.73203742812534
+          },
+          {
+            "feature": "ips_events",
+            "contribution_pct": 24.558933752358705
+          },
+          {
+            "feature": "firewall_events",
+            "contribution_pct": 2.3718933050453197
+          }
+        ]
+      }
+    ],
+    "scenario_metrics": [
+      {
+        "scenario": "cpu_memory",
+        "true_episodes": 1,
+        "detected_episodes": 0,
+        "missed_episodes": 1,
+        "mean_detection_delay_seconds": NaN
+      },
+      {
+        "scenario": "sessions_firewall",
+        "true_episodes": 1,
+        "detected_episodes": 1,
+        "missed_episodes": 0,
+        "mean_detection_delay_seconds": 1500.0
+      },
+      {
+        "scenario": "errors_drops",
+        "true_episodes": 1,
+        "detected_episodes": 1,
+        "missed_episodes": 0,
+        "mean_detection_delay_seconds": 540.0
+      },
+      {
+        "scenario": "traffic_ratio",
+        "true_episodes": 1,
+        "detected_episodes": 1,
+        "missed_episodes": 0,
+        "mean_detection_delay_seconds": 1140.0
+      },
+      {
+        "scenario": "vpn_disconnect",
+        "true_episodes": 1,
+        "detected_episodes": 1,
+        "missed_episodes": 0,
+        "mean_detection_delay_seconds": 300.0
+      }
+    ]
+  },
+  "full_dataset": {
+    "runtime_seconds": 3.6351840999850538,
+    "windows": 20131,
+    "excluded_windows": 0,
+    "mean_anomaly_score": 0.9204643622589566,
+    "max_anomaly_score": 135.2846903421777,
+    "detected_events": 10
+  },
+  "reproducibility": {
+    "max_absolute_score_difference_on_repeat": 0.0
+  },
+  "environment": {
+    "python": "3.12.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1"
+  },
+  "event_matching": "One-to-one matching of detected and reference episodes on the same device, requiring temporal interval overlap; candidate pairs are ranked by overlap duration. Delay is max(0, confirmation time minus reference start).",
+  "historical_comparison": "The prior 3000-row dataset and matching source artifacts were not available in the workspace; no Git repository was present. The available test_telemetry.csv was identical to telemetry.csv (20160 rows), while the prior model_config contained hashes that did not match the available pre-training artifacts. The earlier 7-vs-6 event and score discrepancy cannot be causally reconstructed."
+}

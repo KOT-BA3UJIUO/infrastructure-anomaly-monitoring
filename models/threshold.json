@@ -1,0 +1,24 @@
+{
+  "threshold": 6.677244348281305,
+  "quantile": 0.99,
+  "window_size": 30,
+  "features": [
+    "cpu",
+    "memory",
+    "traffic_in",
+    "traffic_out",
+    "packets_in",
+    "packets_out",
+    "active_sessions",
+    "new_sessions",
+    "errors",
+    "drops",
+    "vpn_state",
+    "firewall_events",
+    "ips_events"
+  ],
+  "T2_rule": "experimental_multiplier",
+  "T2_multiplier": 2.0,
+  "T2": 13.35448869656261,
+  "k": 3
+}

@@ -1,0 +1,116 @@
+{
+  "model_type": "LSTM autoencoder",
+  "model_version": "2.0",
+  "window_size": 30,
+  "features": [
+    "cpu",
+    "memory",
+    "traffic_in",
+    "traffic_out",
+    "packets_in",
+    "packets_out",
+    "active_sessions",
+    "new_sessions",
+    "errors",
+    "drops",
+    "vpn_state",
+    "firewall_events",
+    "ips_events"
+  ],
+  "input_shape": [
+    30,
+    13
+  ],
+  "architecture": {
+    "encoder": "LSTM(64)",
+    "repeat": "RepeatVector(30)",
+    "decoder": "LSTM(64, return_sequences=True)",
+    "output": "TimeDistributed(Dense(13))"
+  },
+  "normalization": "StandardScaler fitted only on normal training observations",
+  "data_split": {
+    "train_fraction": 0.6,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.3,
+    "ordering": "chronological within each device; no shuffling",
+    "train_rows": 12096,
+    "validation_rows": 2016,
+    "test_rows": 6048,
+    "train_start": "2026-10-05T00:00:00",
+    "train_end": "2026-10-13T09:35:00",
+    "validation_start": "2026-10-13T09:36:00",
+    "validation_end": "2026-10-14T19:11:00",
+    "test_start": "2026-10-14T19:12:00",
+    "test_end": "2026-10-18T23:59:00"
+  },
+  "training": {
+    "epochs_requested": 20,
+    "epochs_completed": 20,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "loss": "mse",
+    "shuffle": false,
+    "seed": 42,
+    "early_stopping_enabled": false,
+    "normal_train_rows": 12096,
+    "valid_train_windows": 12067,
+    "normal_train_windows": 12067,
+    "valid_validation_windows": 1987,
+    "normal_validation_windows": 1987,
+    "final_loss": 0.3671811819076538,
+    "final_validation_loss": 0.4251994788646698
+  },
+  "anomaly_score": "mean squared reconstruction error (MSE)",
+  "threshold": {
+    "method": "99th percentile of normal validation-window MSE",
+    "quantile": 0.99,
+    "T1": 6.677244348281305,
+    "T2_rule": "experimental_multiplier",
+    "T2_multiplier": 2.0,
+    "T2": 13.35448869656261,
+    "k": 3
+  },
+  "sampling_interval_seconds": 60.0,
+  "dataset": {
+    "filename": "telemetry.csv",
+    "sha256": "e6a459e9006309fdea69aaea681462ed2c582ff967c985450e6903bcbb797436",
+    "rows": 20160,
+    "columns": [
+      "timestamp",
+      "device_id",
+      "anomaly_scenario",
+      "cpu",
+      "memory",
+      "traffic_in",
+      "traffic_out",
+      "packets_in",
+      "packets_out",
+      "active_sessions",
+      "new_sessions",
+      "errors",
+      "drops",
+      "vpn_state",
+      "firewall_events",
+      "ips_events",
+      "is_anomaly"
+    ]
+  },
+  "training_devices": [
+    "device_01"
+  ],
+  "trained_at_utc": "2026-11-28T10:26:13.564935+00:00",
+  "library_versions": {
+    "python": "3.12.7",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "tensorflow": "2.21.0",
+    "joblib": "1.6.0"
+  },
+  "artifact_hashes": {
+    "lstm_autoencoder.keras": "ce0e048460b5e48b9d69805d8f591ed1a78a5b90de0d5a004b2b2fdcd2bdb3ba",
+    "scaler.pkl": "923aa1f5787ca2bfc6c855578e7e5473a978e51b3e821b6e91aed0aac6012e08",
+    "threshold.json": "a8e503d2e1b437ed5d21a3976705172bdea2616bbb68f1cbd595f5c903d0cdaa"
+  },
+  "reproducibility_note": "Fixed random seeds are set; bitwise reproducibility is not guaranteed across hardware and library versions."
+}
