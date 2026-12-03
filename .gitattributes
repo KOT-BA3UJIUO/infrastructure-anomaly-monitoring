@@ -1,0 +1,3 @@
+# Preserve exact bytes for SHA-256 verification on all platforms.
+models/** -text
+data/raw/telemetry.csv -text

@@ -1,0 +1,27 @@
+# Python and local environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.ipynb_checkpoints/
+
+# IDE and local secrets
+.vscode/
+.idea/
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Backups and generated local files
+backup*/
+.model-backup-*/
+.model-stage-*/
+data/processed/
+data/legacy/
+notebooks/
+*.zip
+*.rar
+.DS_Store
+Thumbs.db
